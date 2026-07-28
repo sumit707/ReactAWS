@@ -29,3 +29,19 @@ Build:
 npm run build
 npm run preview
 ```
+
+Production container:
+
+```bash
+npm run build
+npm start
+```
+
+AWS CI/CD overview:
+
+1. Create an ECR repository.
+2. Create an AWS CodeBuild project with `buildspec.yml`.
+3. Create an Amazon ECS cluster and Fargate service.
+4. Create an AWS CodePipeline pipeline that builds the image from GitHub and deploys to ECS.
+
+This repo includes `Dockerfile`, `buildspec.yml`, and `ecs-task-definition.json` templates for AWS deployment.

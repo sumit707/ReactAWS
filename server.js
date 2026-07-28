@@ -1,6 +1,7 @@
 const express = require('express');
 const fetch = require('node-fetch');
 const cors = require('cors');
+const path = require('path');
 const nifty = require('./src/data/nifty50');
 
 const app = express();
@@ -54,6 +55,11 @@ app.get('/api/quote', async (req, res) => {
     console.error(e);
     res.status(500).json({ error: 'failed' });
   }
+});
+
+app.use(express.static(path.join(__dirname, 'dist')));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
 const PORT = process.env.PORT || 4000;

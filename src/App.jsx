@@ -9,7 +9,7 @@ export default function App() {
 
   async function load() {
     try {
-      const res = await fetch('http://localhost:4000/api/top-movers');
+      const res = await fetch('/api/top-movers');
       const j = await res.json();
       setGainers(j.gainers || []);
       setLosers(j.losers || []);
